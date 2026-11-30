@@ -1,9 +1,14 @@
 import { useMemo, useState } from 'react'
 import { PARTS_A } from '../uiPartsA.js'
 import { PARTS_B } from '../uiPartsB.js'
+import { PARTS_C } from '../uiPartsC.js'
 
-const PARTS = [...PARTS_A, ...PARTS_B]
-const CATS = ['ボタン', '入力', 'ナビゲーション', 'ポップアップ', '表示']
+const CATS = ['ボタン', '入力', 'ナビゲーション', 'ポップアップ', '表示', 'レイアウト']
+// 種類ごとにまとめて並べる(同じ種類の中は、ファイルに書いた順)
+const PARTS = [...PARTS_A, ...PARTS_B, ...PARTS_C]
+  .map((p, i) => ({ p, i }))
+  .sort((a, b) => CATS.indexOf(a.p.cat) - CATS.indexOf(b.p.cat) || a.i - b.i)
+  .map(({ p }) => p)
 
 // デモ(iframe)とコピー用の「1ファイル版」で同じ文書を使う。見た目=コードになる。
 const BASE_CSS = `* { box-sizing: border-box; }
