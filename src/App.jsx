@@ -2,6 +2,7 @@ import { useEffect } from 'react'
 import { NavLink, Route, Routes, useLocation, Link } from 'react-router-dom'
 import Home from './pages/Home.jsx'
 import Gallery from './pages/Gallery.jsx'
+import GalleryDetail from './pages/GalleryDetail.jsx'
 import Learn from './pages/Learn.jsx'
 import Lesson from './pages/Lesson.jsx'
 import Tools from './pages/Tools.jsx'
@@ -9,11 +10,13 @@ import Parts from './pages/Parts.jsx'
 import Colors from './pages/Colors.jsx'
 import Portfolio from './pages/Portfolio.jsx'
 import Credits from './pages/Credits.jsx'
+import Motion from './pages/Motion.jsx'
 
 const NAV = [
   { to: '/gallery', label: 'ギャラリー' },
   { to: '/parts', label: 'UI部品' },
   { to: '/colors', label: '配色提案' },
+  { to: '/motion', label: 'アニメーション' },
   { to: '/learn', label: '教材' },
   { to: '/tools', label: 'ツール' },
 ]
@@ -55,10 +58,12 @@ export default function App() {
         <Routes>
           <Route path="/" element={<Home />} />
           <Route path="/gallery" element={<Gallery />} />
+          <Route path="/gallery/:id" element={<GalleryDetail />} />
           <Route path="/learn" element={<Learn />} />
           <Route path="/learn/:id" element={<Lesson />} />
           <Route path="/parts" element={<Parts />} />
           <Route path="/colors" element={<Colors />} />
+          <Route path="/motion" element={<Motion />} />
           <Route path="/tools" element={<Tools />} />
           <Route path="/portfolio" element={<Portfolio />} />
           <Route path="/credits" element={<Credits />} />

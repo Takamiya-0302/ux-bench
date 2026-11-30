@@ -1,5 +1,6 @@
 import { useMemo, useState } from 'react'
 import { useSearchParams } from 'react-router-dom'
+import DemoWithCode from '../components/DemoWithCode.jsx'
 import { PARTS_A } from '../uiPartsA.js'
 import { PARTS_B } from '../uiPartsB.js'
 import { PARTS_C } from '../uiPartsC.js'
@@ -10,40 +11,6 @@ const PARTS = [...PARTS_A, ...PARTS_B, ...PARTS_C]
   .map((p, i) => ({ p, i }))
   .sort((a, b) => CATS.indexOf(a.p.cat) - CATS.indexOf(b.p.cat) || a.i - b.i)
   .map(({ p }) => p)
-
-// デモ(iframe)とコピー用の「1ファイル版」で同じ文書を使う。見た目=コードになる。
-const BASE_CSS = `* { box-sizing: border-box; }
-body {
-  margin: 0;
-  min-height: 100vh;
-  display: grid;
-  place-items: center;
-  padding: 16px;
-  font-family: system-ui, -apple-system, "Hiragino Sans", "Yu Gothic", "Noto Sans JP", sans-serif;
-  color: #171a33;
-  background: #f7f8fb;
-  line-height: 1.6;
-}`
-
-function buildDoc(p) {
-  const script = p.js ? `\n<script>\n${p.js}\n</script>` : ''
-  return `<!doctype html>
-<html lang="ja">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>${p.name}</title>
-<style>
-${BASE_CSS}
-
-${p.css}
-</style>
-</head>
-<body>
-${p.html}${script}
-</body>
-</html>`
-}
 
 const GUIDE = [
   ['モーダル', '画面の中央', '暗くなる(操作できない)', '閉じるボタン・Esc・外側クリック', '文章、入力欄、ボタン'],
@@ -166,28 +133,6 @@ function Parts({ initialQuery }) {
 }
 
 function Part({ part: p }) {
-  const [tab, setTab] = useState('html')
-  const [copied, setCopied] = useState(false)
-  const doc = useMemo(() => buildDoc(p), [p])
-
-  const tabs = [
-    { id: 'html', label: 'HTML', text: p.html },
-    { id: 'css', label: 'CSS', text: p.css },
-    ...(p.js ? [{ id: 'js', label: 'JavaScript', text: p.js }] : []),
-    { id: 'all', label: '1ファイル', text: doc },
-  ]
-  const active = tabs.find((t) => t.id === tab) || tabs[0]
-
-  const copy = async () => {
-    try {
-      await navigator.clipboard.writeText(active.text)
-      setCopied(true)
-      setTimeout(() => setCopied(false), 1400)
-    } catch {
-      /* コピーできない環境では何もしない */
-    }
-  }
-
   return (
     <li className="part">
       <div className="part-info">
@@ -200,39 +145,7 @@ function Part({ part: p }) {
           {p.alias.map((a) => <li key={a}>{a}</li>)}
         </ul>
       </div>
-
-      <div className="part-demo">
-        <iframe
-          title={`${p.name}のデモ`}
-          srcDoc={doc}
-          sandbox="allow-scripts"
-          loading="lazy"
-          style={{ height: p.h }}
-        />
-        <details className="code-box">
-          <summary>コードを見る</summary>
-          <div className="code-bar">
-            <div role="tablist" aria-label="コードの種類" className="code-tabs">
-              {tabs.map((t) => (
-                <button
-                  key={t.id}
-                  role="tab"
-                  type="button"
-                  aria-selected={active.id === t.id}
-                  className={'code-tab' + (active.id === t.id ? ' is-on' : '')}
-                  onClick={() => setTab(t.id)}
-                >
-                  {t.label}
-                </button>
-              ))}
-            </div>
-            <button type="button" className="code-copy" onClick={copy}>
-              {copied ? 'コピーしました' : 'コピー'}
-            </button>
-          </div>
-          <pre className="code" tabIndex={0}><code>{active.text}</code></pre>
-        </details>
-      </div>
+      <DemoWithCode item={p} />
     </li>
   )
 }

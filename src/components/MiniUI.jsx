@@ -109,6 +109,70 @@ export default function MiniUI({ kind, accent }) {
         <div className="mu-btn" style={btn}>もう一度読み込む</div>
       </div>
     ),
+    settings: (
+      <div className="mu-col mu-gap">
+        {[true, false, true].map((on, i) => (
+          <div key={i} className="mu-setrow">
+            <Bar w="45%" />
+            <i className="mu-sw" style={on ? { background: accent } : null} />
+          </div>
+        ))}
+        <div className="mu-btn" style={{ background: '#c4221b', color: '#fff' }}>削除</div>
+      </div>
+    ),
+    product: (
+      <div className="mu-col mu-gap">
+        <div className="mu-photo" style={{ background: accent }} />
+        <Bar w="60%" h={8} />
+        <b className="mu-price">3,980円</b>
+        <div className="mu-row mu-gap">
+          <span className="mu-chip">− 1 ＋</span>
+          <div className="mu-btn mu-grow" style={btn}>カートに入れる</div>
+        </div>
+      </div>
+    ),
+    chat: (
+      <div className="mu-col mu-gap">
+        <span className="mu-bubble">こんにちは</span>
+        <span className="mu-bubble mu-me" style={btn}>質問があります</span>
+        <span className="mu-bubble mu-dots"><i /><i /><i /></span>
+        <div className="mu-field mu-round"><Bar w="40%" /></div>
+      </div>
+    ),
+    notifications: (
+      <div className="mu-col mu-gap">
+        {[true, true, false].map((unread, i) => (
+          <div key={i} className="mu-note">
+            <i style={{ background: unread ? accent : 'transparent' }} />
+            <Bar w={unread ? '70%' : '55%'} h={unread ? 7 : 6} />
+          </div>
+        ))}
+      </div>
+    ),
+    articles: (
+      <div className="mu-col mu-gap">
+        <div className="mu-row mu-gap">
+          <span className="mu-chip" style={btn}>すべて</span>
+          <span className="mu-chip">デザイン</span>
+        </div>
+        <div className="mu-grid">
+          {['#c4dcff', '#c8f0de', '#ffd9c2', '#e3d6ff'].map((c) => (
+            <div key={c} className="mu-acard"><i style={{ background: c }} /><Bar w="70%" /></div>
+          ))}
+        </div>
+      </div>
+    ),
+    faq: (
+      <div className="mu-col mu-gap">
+        <div className="mu-field mu-round"><Bar w="35%" /></div>
+        {['＋', '－', '＋'].map((s, i) => (
+          <div key={i} className="mu-faq">
+            <Bar w="60%" />
+            <span style={i === 1 ? { color: accent } : null}>{s}</span>
+          </div>
+        ))}
+      </div>
+    ),
   }
 
   return <div className="mu" aria-hidden="true">{views[kind]}</div>

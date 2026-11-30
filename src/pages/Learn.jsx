@@ -1,4 +1,4 @@
-import { Link } from 'react-router-dom'
+import LessonRow from '../components/LessonRow.jsx'
 import { LESSONS } from '../data.js'
 import { useStoredState } from '../lib/storage.js'
 
@@ -13,14 +13,7 @@ export default function Learn() {
       <ul className="lesson-list">
         {LESSONS.map((l) => (
           <li key={l.id}>
-            <Link to={`/learn/${l.id}`} className="lesson-row">
-              <span className="lesson-title">
-                {l.title}
-                {done.includes(l.id) && <span className="done">読了</span>}
-              </span>
-              <span className="lesson-sum">{l.summary}</span>
-              <span className="lesson-meta">{l.level}・約{l.minutes}分</span>
-            </Link>
+            <LessonRow lesson={l} done={done.includes(l.id)} />
           </li>
         ))}
       </ul>

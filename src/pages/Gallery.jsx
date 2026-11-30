@@ -1,6 +1,8 @@
-import { useEffect, useMemo, useRef, useState } from 'react'
+import { useMemo, useState } from 'react'
+import { Link } from 'react-router-dom'
 import MiniUI from '../components/MiniUI.jsx'
 import { CATEGORIES, GALLERY } from '../data.js'
+import { GALLERY_CODE } from '../galleryCode.js'
 import { useStoredState } from '../lib/storage.js'
 
 export default function Gallery() {
@@ -8,7 +10,6 @@ export default function Gallery() {
   const [query, setQuery] = useState('')
   const [onlySaved, setOnlySaved] = useState(false)
   const [saved, setSaved] = useStoredState('uxbench.saved', [])
-  const [openId, setOpenId] = useState(null)
 
   const items = useMemo(() => {
     const q = query.trim().toLowerCase()
@@ -16,14 +17,13 @@ export default function Gallery() {
       if (category !== 'すべて' && g.category !== category) return false
       if (onlySaved && !saved.includes(g.id)) return false
       if (!q) return true
-      return (g.title + g.note + g.points.join('')).toLowerCase().includes(q)
+      const parts = GALLERY_CODE[g.id]?.parts || []
+      return [g.title, g.note, ...g.points, ...parts].join('').toLowerCase().includes(q)
     })
   }, [category, query, onlySaved, saved])
 
   const toggle = (id) =>
     setSaved((s) => (s.includes(id) ? s.filter((x) => x !== id) : [...s, id]))
-
-  const open = GALLERY.find((g) => g.id === openId)
 
   const reset = () => {
     setCategory('すべて')
@@ -34,13 +34,16 @@ export default function Gallery() {
   return (
     <div className="wrap page">
       <h1 className="h1">ギャラリー</h1>
-      <p className="lead">画面パターンと、使いやすい理由。気に入ったものは保存しておけます。</p>
+      <p className="lead">
+        {GALLERY.length}の画面パターンと、使いやすい理由。どのUI部品を組み合わせているかと、
+        そのまま動く参考コードも見られます。気に入ったものは保存しておけます。
+      </p>
 
       <div className="filters">
         <input
           className="input"
           type="search"
-          placeholder="キーワードで探す(例: エラー、ボタン)"
+          placeholder="キーワードで探す(例: エラー、トースト、カード)"
           aria-label="キーワードで探す"
           value={query}
           onChange={(e) => setQuery(e.target.value)}
@@ -82,75 +85,35 @@ export default function Gallery() {
         </div>
       ) : (
         <ul className="card-grid">
-          {items.map((g) => (
-            <li key={g.id} className="card">
-              <button type="button" className="card-hit" onClick={() => setOpenId(g.id)} aria-label={`${g.title}の詳細を開く`}>
-                <MiniUI kind={g.kind} accent={g.accent} />
-              </button>
-              <div className="card-body">
-                <p className="tag">{g.category}</p>
-                <h2 className="h3">{g.title}</h2>
-                <p>{g.note}</p>
-                <button
-                  type="button"
-                  className={'save' + (saved.includes(g.id) ? ' is-on' : '')}
-                  aria-pressed={saved.includes(g.id)}
-                  onClick={() => toggle(g.id)}
-                >
-                  {saved.includes(g.id) ? '保存済み' : '保存'}
-                </button>
-              </div>
-            </li>
-          ))}
+          {items.map((g) => {
+            const parts = GALLERY_CODE[g.id]?.parts || []
+            return (
+              <li key={g.id} className="card">
+                <Link to={`/gallery/${g.id}`} className="card-link" tabIndex={-1} aria-hidden="true">
+                  <MiniUI kind={g.kind} accent={g.accent} />
+                </Link>
+                <div className="card-body">
+                  <p className="tag">{g.category}</p>
+                  <h2 className="h3 card-title"><Link to={`/gallery/${g.id}`}>{g.title}</Link></h2>
+                  <p>{g.note}</p>
+                  <div className="card-actions">
+                    <Link className="btn btn-sm" to={`/gallery/${g.id}`}>コードと詳細を見る</Link>
+                    <button
+                      type="button"
+                      className={'save' + (saved.includes(g.id) ? ' is-on' : '')}
+                      aria-pressed={saved.includes(g.id)}
+                      onClick={() => toggle(g.id)}
+                    >
+                      {saved.includes(g.id) ? '保存済み' : '保存'}
+                    </button>
+                  </div>
+                  <p className="uses-count">UI部品 {parts.length}種類の組み合わせ</p>
+                </div>
+              </li>
+            )
+          })}
         </ul>
       )}
-
-      {open && (
-        <Detail
-          item={open}
-          isSaved={saved.includes(open.id)}
-          onSave={() => toggle(open.id)}
-          onClose={() => setOpenId(null)}
-        />
-      )}
     </div>
-  )
-}
-
-function Detail({ item, isSaved, onSave, onClose }) {
-  const ref = useRef(null)
-
-  useEffect(() => {
-    const dlg = ref.current
-    if (dlg && !dlg.open) dlg.showModal()
-  }, [])
-
-  return (
-    <dialog
-      ref={ref}
-      className="dialog"
-      aria-labelledby="dlg-title"
-      onClose={onClose}
-      onClick={(e) => e.target === ref.current && ref.current.close()}
-    >
-      <div className="dialog-body">
-        <div className="dialog-preview"><MiniUI kind={item.kind} accent={item.accent} /></div>
-        <div className="dialog-text">
-          <p className="tag">{item.category}</p>
-          <h2 className="h2" id="dlg-title">{item.title}</h2>
-          <p>{item.note}</p>
-          <h3 className="h3">使いやすい理由</h3>
-          <ul className="bullets">
-            {item.points.map((p) => <li key={p}>{p}</li>)}
-          </ul>
-          <div className="dialog-actions">
-            <button type="button" className="btn" onClick={onSave}>
-              {isSaved ? '保存を外す' : '保存する'}
-            </button>
-            <button type="button" className="btn btn-ghost" onClick={() => ref.current.close()}>閉じる</button>
-          </div>
-        </div>
-      </div>
-    </dialog>
   )
 }

@@ -417,3 +417,88 @@ input[type='checkbox'] { width: 22px; height: 22px; accent-color: var(--blue); f
 .credit-ext { font-size: 12px; color: var(--ink-2) !important; }
 .credit-plain { display: grid; gap: var(--s2); padding-left: 1.2em; list-style: disc; }
 .credit-date { margin-top: var(--s6); }
+
+/* ---------- アニメーション ---------- */
+.playground { margin-top: var(--s6); padding: var(--s5); background: var(--surface); border: 1.5px solid var(--line); border-radius: 20px; display: grid; gap: var(--s4); }
+.pg-note { font-size: 14px; padding: var(--s2) var(--s3); border-radius: 8px; background: color-mix(in srgb, var(--mark) 25%, transparent); }
+.lanes { display: grid; gap: var(--s2); }
+.lane { display: grid; grid-template-columns: 11em 1fr; gap: var(--s3); align-items: center; font-size: 14px; color: var(--ink-2); }
+.lane.is-on { color: var(--ink); font-weight: 700; }
+.lane-track { position: relative; height: 32px; border-radius: 16px; background: var(--paper); border: 1.5px solid var(--line); }
+.lane-ball { position: absolute; top: 3px; width: 24px; height: 24px; border-radius: 50%; background: var(--ink-2); }
+.lane.is-on .lane-ball { background: var(--red); }
+.pg-controls { display: flex; gap: var(--s5); align-items: center; flex-wrap: wrap; }
+.pg-slider { display: grid; grid-template-columns: auto minmax(160px, 260px) 4.5em; gap: var(--s3); align-items: center; font-size: 14px; font-weight: 700; }
+.pg-slider output { font-variant-numeric: tabular-nums; }
+.pg-detail { display: grid; gap: var(--s4); border-top: 1.5px solid var(--line); padding-top: var(--s4); }
+.pg-explain { display: grid; grid-template-columns: 200px 1fr; gap: var(--s5); align-items: start; }
+.pg-explain > div { display: grid; gap: var(--s2); justify-items: start; }
+.pg-code { width: 100%; margin: 0; }
+.curve { width: 100%; max-width: 220px; }
+.curve-frame { fill: var(--paper); stroke: var(--line); stroke-width: 1.5; }
+.curve-handle { stroke: var(--ink-2); stroke-width: 1; stroke-dasharray: 3 3; }
+.curve-line { fill: none; stroke: var(--red); stroke-width: 3; }
+.curve-dot { fill: var(--surface); stroke: var(--ink-2); stroke-width: 1.5; }
+.curve-text { font-size: 11px; fill: var(--ink-2); }
+.guide-table { margin-top: var(--s3); margin-bottom: var(--s3); max-width: 560px; }
+.motion-spec { display: grid; gap: var(--s1); margin: 0; font-size: 14px; }
+.motion-spec div { display: grid; grid-template-columns: 4em 1fr; gap: var(--s2); }
+.motion-spec dt { font-weight: 700; color: var(--ink-2); }
+.motion-spec dd { margin: 0; }
+@media (max-width: 620px) {
+  .lane { grid-template-columns: 1fr; gap: var(--s1); }
+  .pg-explain { grid-template-columns: 1fr; }
+  .pg-slider { grid-template-columns: auto 1fr 4.5em; width: 100%; }
+}
+
+/* ---------- ギャラリーのサムネイル(追加分) ---------- */
+.mu-setrow { display: flex; justify-content: space-between; align-items: center; padding: 6px 8px; background: var(--surface); border: 1.5px solid var(--line); border-radius: 6px; }
+.mu-sw { width: 24px; height: 14px; border-radius: 7px; background: var(--line); flex: none; }
+.mu-photo { height: 62px; border-radius: 8px; }
+.mu-price { font-size: 14px; }
+.mu-grow { flex: 1; }
+.mu-bubble { align-self: flex-start; max-width: 70%; padding: 4px 10px; border-radius: 12px; background: var(--surface); border: 1.5px solid var(--line); font-size: 10px; }
+.mu-me { align-self: flex-end; border: 0; }
+.mu-dots { display: inline-flex; gap: 3px; padding: 7px 10px; }
+.mu-dots i { width: 5px; height: 5px; border-radius: 50%; background: var(--ink-2); }
+.mu-round { border-radius: 99px; }
+.mu-note { display: flex; align-items: center; gap: 8px; padding: 8px; background: var(--surface); border: 1.5px solid var(--line); border-radius: 6px; }
+.mu-note i { width: 8px; height: 8px; border-radius: 50%; flex: none; }
+.mu-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; }
+.mu-acard { display: grid; gap: 4px; padding: 4px 4px 6px; background: var(--surface); border: 1.5px solid var(--line); border-radius: 6px; }
+.mu-acard i { height: 26px; border-radius: 4px; }
+.mu-faq { display: flex; justify-content: space-between; align-items: center; padding: 6px 4px; border-bottom: 1.5px solid var(--line); font-size: 12px; font-weight: 700; }
+
+/* ---------- ギャラリー詳細 ---------- */
+.card-link { display: block; color: inherit; text-decoration: none; }
+.card-link:hover .mu { background: color-mix(in srgb, var(--ink) 4%, var(--paper)); }
+.card-title a { color: inherit; text-decoration: none; }
+.card-title a:hover { text-decoration: underline; text-underline-offset: 3px; }
+.card-actions { display: flex; gap: var(--s2); flex-wrap: wrap; align-items: center; margin-top: var(--s2); }
+.card-actions .save { margin-top: 0; }
+.uses-count { font-size: 12px; color: var(--ink-2); }
+.gd-head { display: grid; gap: var(--s3); }
+.gd-layout { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.6fr); gap: var(--s6); margin-top: var(--s6); align-items: start; }
+.gd-info { display: grid; gap: var(--s4); align-content: start; }
+.gd-info .bullets { font-size: 15px; }
+.gd-parts { display: flex; flex-wrap: wrap; gap: var(--s2); }
+.gd-parts a { display: inline-flex; align-items: center; min-height: 36px; padding: 0 var(--s3); border: 1.5px solid var(--line); border-radius: 99px; background: var(--surface); color: var(--ink); font-size: 14px; font-weight: 500; text-decoration: none; }
+.gd-parts a:hover { border-color: var(--ink); }
+.gd-nav { display: flex; justify-content: space-between; gap: var(--s3); margin-top: var(--s7); padding-top: var(--s5); border-top: 1.5px solid var(--line); flex-wrap: wrap; }
+.gd-nav a { color: var(--blue); font-weight: 700; text-underline-offset: 4px; }
+@media (max-width: 900px) {
+  .gd-layout { grid-template-columns: 1fr; }
+}
+
+/* ---------- 教材の「読む」ボタン ---------- */
+.lesson-row { position: relative; grid-template-columns: 12em 1fr auto auto; }
+.read-btn { min-width: 6.5em; }
+/* ボタンのリンクを行全体に広げ、行のどこを押しても開けるようにする */
+.read-btn::after { content: ''; position: absolute; inset: 0; }
+.lesson-row:hover { background: color-mix(in srgb, var(--ink) 4%, transparent); }
+.lesson-row:hover .read-btn { background: color-mix(in srgb, var(--ink) 85%, var(--blue)); }
+@media (max-width: 900px) {
+  .lesson-row { grid-template-columns: 1fr auto; row-gap: var(--s1); }
+  .lesson-row .lesson-title, .lesson-row .lesson-sum, .lesson-row .lesson-meta { grid-column: 1; }
+  .lesson-row .read-btn { grid-column: 2; grid-row: 1 / span 3; align-self: center; }
+}

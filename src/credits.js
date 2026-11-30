@@ -75,6 +75,34 @@ export const CREDIT_GROUPS = [
         uses: [
           lesson('feedback', 'フィードバックと状態'),
           { label: 'サイト全体とUI部品のアニメーション', to: '/parts' },
+          { label: 'アニメーションの各デモ', to: '/motion' },
+        ],
+      },
+      {
+        name: 'Duration & easing(Material Design)',
+        by: 'Google(Material Design ガイドライン)',
+        url: 'https://m1.material.io/motion/duration-easing.html',
+        what: 'スマホの画面遷移は300ms前後、入ってくる要素は225ms・出ていく要素は195ms、パソコンは150〜200ms、タブレットはスマホより約30%長く。入るときは減速、出るときは加速のカーブを使う。',
+        uses: [
+          { label: 'アニメーション「長さの目安」', to: '/motion' },
+          { label: 'アニメーション「イージングと長さを試す」', to: '/motion' },
+        ],
+      },
+      {
+        name: 'Understanding SC 2.3.3: Animation from Interactions',
+        by: 'W3C(WCAG 2.1 解説書)',
+        url: 'https://www.w3.org/WAI/WCAG21/Understanding/animation-from-interactions',
+        what: '操作をきっかけに起きる動きを、必要なもの以外はオフにできるようにする基準(レベルAAA)。prefers-reduced-motion を使う方法が示されている。',
+        uses: [{ label: 'アニメーションの全デモ(動きを減らす設定への対応)', to: '/motion' }],
+      },
+      {
+        name: 'Understanding SC 2.2.2: Pause, Stop, Hide',
+        by: 'W3C(WCAG 2.2 解説書)',
+        url: 'https://www.w3.org/WAI/WCAG22/Understanding/pause-stop-hide',
+        what: '自動で始まり、5秒より長く、ほかの内容と並んで動くものには、一時停止・停止・非表示の手段を用意する基準(レベルA)。',
+        uses: [
+          { label: 'アニメーション「流れるお知らせ(一時停止付き)」', to: '/motion' },
+          part('カルーセル'),
         ],
       },
     ],
@@ -238,6 +266,8 @@ export const CREDIT_GROUPS = [
 export const ORIGINAL_PARTS = [
   { label: 'ギャラリーの「使いやすい理由」', to: '/gallery' },
   { label: 'UI部品辞典の説明文と「使いどころ」', to: '/parts' },
+  { label: 'ギャラリーの参考コード(各画面のデモ)', to: '/gallery' },
+  { label: 'アニメーションの説明文と各デモのコード', to: '/motion' },
   { label: '教材「マイクロコピー」', to: '/learn/microcopy' },
   { label: '配色提案の「色の印象」(一般的な傾向をまとめたもの)', to: '/colors' },
   { label: '配色の8つのルール(補色・類似色など、色相環にもとづく一般的な色彩理論)', to: '/colors' },
