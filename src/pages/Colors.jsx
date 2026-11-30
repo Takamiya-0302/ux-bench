@@ -72,7 +72,7 @@ export default function Colors() {
             </div>
             <div>
               <h2 className="h3">{info.tone}{info.name}({info.temp})</h2>
-              <p>{info.impression}。</p>
+              <p>{info.impression}。<span className="note">(色の印象は一般的な傾向で、文化や文脈によって変わります)</span></p>
               <p className="meta">
                 白い文字との比 {info.onWhite.toFixed(1)}:1 / 濃い文字との比 {info.onBlack.toFixed(1)}:1。
                 この色の上には<strong>{info.label}</strong>文字が読みやすい色です。

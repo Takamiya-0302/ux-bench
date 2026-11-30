@@ -1,4 +1,5 @@
 import { useMemo, useState } from 'react'
+import { useSearchParams } from 'react-router-dom'
 import { PARTS_A } from '../uiPartsA.js'
 import { PARTS_B } from '../uiPartsB.js'
 import { PARTS_C } from '../uiPartsC.js'
@@ -56,17 +57,36 @@ const GUIDE = [
   ['アラート(バナー)', 'ページの中', 'そのまま', '消えない(閉じるボタン付きもある)', '文章とリンク'],
 ]
 
-export default function Parts() {
+// #/parts?q=カルーセル のように、URLで検索語を渡して開ける(出典ページなどからのリンク用)
+export default function PartsPage() {
+  const [params] = useSearchParams()
+  const q = params.get('q') || ''
+  return <Parts key={q} initialQuery={q} />
+}
+
+function Parts({ initialQuery }) {
   const [cat, setCat] = useState('すべて')
-  const [query, setQuery] = useState('')
+  const [query, setQuery] = useState(initialQuery)
 
   const items = useMemo(() => {
     const q = query.trim().toLowerCase()
-    return PARTS.filter((p) => {
-      if (cat !== 'すべて' && p.cat !== cat) return false
-      if (!q) return true
-      return [p.name, p.en, p.desc, p.when, ...p.alias].join(' ').toLowerCase().includes(q)
-    })
+    const inCat = PARTS.filter((p) => cat === 'すべて' || p.cat === cat)
+    if (!q) return inCat
+    // 名前が一致するもの → 名前・別名に含むもの → 説明文に含むもの、の順に並べる
+    const score = (p) => {
+      const name = p.name.toLowerCase()
+      const alias = [p.en, ...p.alias].join(' ').toLowerCase()
+      if (name === q || name.startsWith(q + '(')) return 4
+      if (p.alias.some((a) => a.toLowerCase() === q)) return 3
+      if (name.includes(q) || alias.includes(q)) return 2
+      if ([p.desc, p.when].join(' ').toLowerCase().includes(q)) return 1
+      return 0
+    }
+    return inCat
+      .map((p, i) => ({ p, i, s: score(p) }))
+      .filter((x) => x.s > 0)
+      .sort((a, b) => b.s - a.s || a.i - b.i)
+      .map((x) => x.p)
   }, [cat, query])
 
   return (

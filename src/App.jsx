@@ -8,6 +8,7 @@ import Tools from './pages/Tools.jsx'
 import Parts from './pages/Parts.jsx'
 import Colors from './pages/Colors.jsx'
 import Portfolio from './pages/Portfolio.jsx'
+import Credits from './pages/Credits.jsx'
 
 const NAV = [
   { to: '/gallery', label: 'ギャラリー' },
@@ -60,6 +61,7 @@ export default function App() {
           <Route path="/colors" element={<Colors />} />
           <Route path="/tools" element={<Tools />} />
           <Route path="/portfolio" element={<Portfolio />} />
+          <Route path="/credits" element={<Credits />} />
           <Route path="*" element={<NotFound />} />
         </Routes>
       </main>
@@ -67,6 +69,7 @@ export default function App() {
       <footer className="site-foot">
         <div className="wrap">
           <p>UX Bench は、UI/UXを見て、学んで、測って、作るための作業場です。</p>
+          <p><Link to="/credits" className="foot-link">出典・参考資料</Link></p>
         </div>
       </footer>
     </>
