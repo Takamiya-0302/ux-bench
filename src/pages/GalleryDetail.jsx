@@ -66,7 +66,7 @@ export default function GalleryDetail() {
 
         <section aria-label="参考コード">
           <h2 className="h3">参考コード(実際に操作できます)</h2>
-          <DemoWithCode key={id} item={item} lazy={false} codeOpen />
+          <DemoWithCode key={id} item={item} lazy={false} codeOpen autoHeight />
         </section>
       </div>
 

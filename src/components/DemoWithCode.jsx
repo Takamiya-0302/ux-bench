@@ -1,11 +1,29 @@
-import { useMemo, useState } from 'react'
+import { useEffect, useMemo, useRef, useState } from 'react'
 import { buildDoc } from '../lib/demoDoc.js'
 
 // 動くデモと、HTML / CSS / JavaScript / 1ファイル のコード表示
-export default function DemoWithCode({ item, height, codeOpen = false, lazy = true }) {
+// autoHeight: デモの中身の高さに合わせて枠を伸ばす(画面幅が狭いとき用)
+export default function DemoWithCode({ item, height, codeOpen = false, lazy = true, autoHeight = false }) {
   const [tab, setTab] = useState('html')
   const [copied, setCopied] = useState(false)
+  const [measured, setMeasured] = useState(0)
+  const frame = useRef(null)
   const doc = useMemo(() => buildDoc(item), [item])
+  const previewDoc = useMemo(() => (autoHeight ? buildDoc(item, { reportHeight: true }) : doc), [autoHeight, item, doc])
+
+  useEffect(() => {
+    if (!autoHeight) return undefined
+    const onMessage = (e) => {
+      if (!frame.current || e.source !== frame.current.contentWindow) return
+      const h = Number(e.data && e.data.uxbenchHeight)
+      if (h > 0) setMeasured(h)
+    }
+    window.addEventListener('message', onMessage)
+    return () => window.removeEventListener('message', onMessage)
+  }, [autoHeight])
+
+  const baseH = height || item.h
+  const frameH = autoHeight ? Math.max(baseH, measured) : baseH
 
   const tabs = [
     { id: 'html', label: 'HTML', text: item.html },
@@ -28,11 +46,12 @@ export default function DemoWithCode({ item, height, codeOpen = false, lazy = tr
   return (
     <div className="part-demo">
       <iframe
+        ref={frame}
         title={`${item.name}のデモ`}
-        srcDoc={doc}
+        srcDoc={previewDoc}
         sandbox="allow-scripts allow-forms"
         loading={lazy ? 'lazy' : undefined}
-        style={{ height: height || item.h }}
+        style={{ height: frameH }}
       />
       <details className="code-box" open={codeOpen || undefined}>
         <summary>コードを見る</summary>

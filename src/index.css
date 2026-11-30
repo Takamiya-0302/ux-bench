@@ -502,3 +502,14 @@ input[type='checkbox'] { width: 22px; height: 22px; accent-color: var(--blue); f
   .lesson-row .lesson-title, .lesson-row .lesson-sum, .lesson-row .lesson-meta { grid-column: 1; }
   .lesson-row .read-btn { grid-column: 2; grid-row: 1 / span 3; align-self: center; }
 }
+
+/* ---------- レスポンシブの修正: 1列のとき、長いコードの行で幅が広がらないようにする ---------- */
+.gd-layout > *, .part > *, .scheme-layout > *, .hero-grid > * { min-width: 0; }
+@media (max-width: 900px) {
+  .gd-layout, .part, .scheme-layout, .hero-grid, .picker, .project { grid-template-columns: minmax(0, 1fr); }
+}
+@media (max-width: 620px) {
+  .gd-nav { flex-direction: column; }
+  .card-actions .btn { flex: 1; }
+  .code-bar { gap: var(--s2); }
+}

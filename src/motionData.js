@@ -528,29 +528,41 @@ document.querySelectorAll('.card').forEach((a) => a.addEventListener('click', (e
     en: 'Scroll reveal',
     alias: ['スクロールアニメーション', 'ふわっと出る', 'フェードアップ', '表示領域に入ったら'],
     desc: '画面に入ってきた要素が、ふわっと現れる動き。',
-    when: 'ランディングページなどで、読み進める楽しさを出すとき。毎回・すべての要素に付けると読む邪魔になるので、1回だけ・要所だけにします。デモの枠の中をスクロールしてみてください。',
+    when: 'ランディングページなどで、読み進める楽しさを出すとき。毎回・すべての要素に付けると読む邪魔になるので、1回だけ・要所だけにします。デモでは、白い枠の中をスクロールしてみてください。',
     dur: '300〜400ms', ease: 'ease-out',
-    h: 280,
-    html: `<main class="page">
-  <p class="hint">↓ スクロールしてください</p>
-  <section class="reveal">特長1: 実際に触って学べる</section>
-  <section class="reveal">特長2: コードをすぐ試せる</section>
-  <section class="reveal">特長3: 根拠となる資料つき</section>
-  <section class="reveal">さっそく始めましょう</section>
-</main>`,
-    css: `body { place-items: start center; }
-.page { width: 280px; padding-bottom: 40px; }
-.hint { margin: 40px 0 200px; text-align: center; color: #4a4f6e; }
+    h: 330,
+    html: `<div class="demo">
+  <div class="scroller" id="scroller" tabindex="0" role="region" aria-label="スクロールできる特長の一覧">
+    <p class="hint">↓ この枠の中をスクロール</p>
+    <section class="reveal">特長1: 実際に触って学べる</section>
+    <section class="reveal">特長2: コードをすぐ試せる</section>
+    <section class="reveal">特長3: 根拠となる資料つき</section>
+    <section class="reveal">特長4: スマホでも見やすい</section>
+    <section class="reveal">特長5: 動きを減らす設定に対応</section>
+    <section class="reveal">さっそく始めましょう</section>
+  </div>
+  <button type="button" class="btn" id="reset">最初から</button>
+</div>`,
+    css: `.demo { width: min(100%, 320px); display: grid; gap: 10px; }
+.scroller {
+  height: 230px; overflow-y: auto; padding: 12px;
+  background: #fff; border: 1.5px solid #d5d8e3; border-radius: 14px;
+}
+.scroller:focus-visible { outline: 3px solid #2e5bff; outline-offset: 2px; }
+.hint { margin: 4px 0 120px; text-align: center; font-size: 14px; color: #4a4f6e; }
 .reveal {
-  margin-bottom: 120px; padding: 24px; border-radius: 14px; background: #fff; border: 1.5px solid #d5d8e3; font-weight: 700;
-  opacity: 0; transform: translateY(16px);
+  margin-bottom: 14px; padding: 18px 16px; border-radius: 12px; background: #eef2ff; font-weight: 700;
+  opacity: 0; transform: translateY(20px);
   transition: opacity 350ms cubic-bezier(0, 0, 0.2, 1), transform 350ms cubic-bezier(0, 0, 0.2, 1);
 }
 .reveal.is-in { opacity: 1; transform: none; }
+.btn { justify-self: center; min-height: 40px; padding: 0 16px; border: 2px solid #171a33; border-radius: 10px; background: #fff; font: inherit; font-weight: 700; cursor: pointer; }
 @media (prefers-reduced-motion: reduce) {
   .reveal { opacity: 1; transform: none; transition: none; }
 }`,
-    js: `// 画面に入ったら1回だけ表示する
+    js: `const scroller = document.getElementById('scroller');
+const items = document.querySelectorAll('.reveal');
+// 枠(scroller)の中で、要素が4割見えたら1回だけ表示する
 const io = new IntersectionObserver((entries) => {
   entries.forEach((entry) => {
     if (entry.isIntersecting) {
@@ -558,8 +570,15 @@ const io = new IntersectionObserver((entries) => {
       io.unobserve(entry.target);
     }
   });
-}, { threshold: 0.3 });
-document.querySelectorAll('.reveal').forEach((el) => io.observe(el));`,
+}, { root: scroller, threshold: 0.4 });
+items.forEach((el) => io.observe(el));
+document.getElementById('reset').addEventListener('click', () => {
+  scroller.scrollTop = 0;
+  items.forEach((el) => {
+    el.classList.remove('is-in');
+    io.observe(el);
+  });
+});`,
   },
   {
     id: 'view-transition',
@@ -567,11 +586,11 @@ document.querySelectorAll('.reveal').forEach((el) => io.observe(el));`,
     name: '画面の切り替え',
     en: 'Page / View transition',
     alias: ['ページ遷移', 'ビュートランジション', 'View Transitions API', '画面遷移アニメーション'],
-    desc: '一覧から詳細へなど、画面が切り替わるときに、つながりが分かるように動かす。',
+    desc: '一覧から詳細へなど、画面が切り替わるときに、つながりが分かるように動かす。押した色の四角が、詳細の大きな四角へ変形します。',
     when: '同じアプリの中で画面を行き来するとき。ブラウザの View Transitions API を使い、対応していない環境ではそのまま切り替えます。',
-    dur: '200〜300ms', ease: '標準(ease-in-out)',
-    h: 300,
-    html: `<div class="app" id="app">
+    dur: '250〜350ms', ease: '標準(ease-in-out)',
+    h: 330,
+    html: `<div class="app">
   <ul class="list" id="list">
     <li><button type="button" data-i="0"><span class="sw" style="background:#2e5bff"></span>ブルー</button></li>
     <li><button type="button" data-i="1"><span class="sw" style="background:#0f9d77"></span>グリーン</button></li>
@@ -583,19 +602,26 @@ document.querySelectorAll('.reveal').forEach((el) => io.observe(el));`,
     <button type="button" class="back" id="back">一覧へ戻る</button>
   </div>
 </div>`,
-    css: `.app { width: 280px; }
+    css: `/* display を指定した要素でも、hidden 属性で確実に隠す */
+[hidden] { display: none !important; }
+.app { width: min(100%, 300px); }
 .list { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; }
 .list button {
   display: flex; align-items: center; gap: 12px; width: 100%; min-height: 56px; padding: 0 12px;
   border: 1.5px solid #d5d8e3; border-radius: 12px; background: #fff; font: inherit; font-weight: 700; cursor: pointer;
 }
-.sw { width: 36px; height: 36px; border-radius: 8px; }
+.list button:focus-visible, .back:focus-visible { outline: 3px solid #2e5bff; outline-offset: 2px; }
+.sw { width: 36px; height: 36px; border-radius: 8px; flex: none; }
 .detail { display: grid; gap: 10px; }
-.hero { height: 140px; border-radius: 16px; }
+.hero { height: 150px; border-radius: 16px; }
 .detail h2 { margin: 0; font-size: 20px; }
 .back { justify-self: start; min-height: 40px; padding: 0 14px; border: 2px solid #171a33; border-radius: 10px; background: #fff; font: inherit; font-weight: 700; cursor: pointer; }
+/* 変形する四角の動きの長さとカーブ */
+::view-transition-group(swatch) { animation-duration: 350ms; animation-timing-function: cubic-bezier(0.4, 0, 0.2, 1); }
 ::view-transition-old(root), ::view-transition-new(root) { animation-duration: 250ms; }
-${REDUCE}`,
+@media (prefers-reduced-motion: reduce) {
+  ::view-transition-group(*), ::view-transition-old(*), ::view-transition-new(*) { animation: none !important; }
+}`,
     js: `const NAMES = ['ブルー', 'グリーン', 'ピンク'];
 const COLORS = ['#2e5bff', '#0f9d77', '#e4245e'];
 const list = document.getElementById('list');
@@ -605,22 +631,24 @@ const title = document.getElementById('title');
 let current = null;
 // 対応ブラウザでは View Transitions API で、そうでなければそのまま切り替える
 function transition(update) {
-  const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  if (document.startViewTransition && !reduce) document.startViewTransition(update);
+  if (document.startViewTransition) document.startViewTransition(update);
   else update();
 }
 list.querySelectorAll('button').forEach((b) => {
   b.addEventListener('click', () => {
     const i = Number(b.dataset.i);
     current = b.querySelector('.sw');
+    // 切り替え前: 押した小さな四角に名前を付ける
     current.style.viewTransitionName = 'swatch';
     transition(() => {
+      // 切り替え後: 同じ名前を大きな四角に付け替えると、ブラウザが変形させる
       current.style.viewTransitionName = '';
       hero.style.viewTransitionName = 'swatch';
       hero.style.background = COLORS[i];
       title.textContent = NAMES[i];
       list.hidden = true;
       detail.hidden = false;
+      document.getElementById('back').focus();
     });
   });
 });
@@ -630,6 +658,7 @@ document.getElementById('back').addEventListener('click', () => {
     if (current) current.style.viewTransitionName = 'swatch';
     detail.hidden = true;
     list.hidden = false;
+    if (current) current.closest('button').focus();
   });
 });`,
   },
@@ -640,27 +669,43 @@ document.getElementById('back').addEventListener('click', () => {
     en: 'Ticker / Marquee with pause',
     alias: ['マーキー', 'ティッカー', '電光掲示板', '流れる文字', '自動再生'],
     desc: '横に流れ続けるお知らせ。自動で動くものには、止めるボタンを付ける。',
-    when: '自動で始まり5秒より長く動くものは、止める手段が必要です(WCAG 2.2.2)。動きを減らす設定の人には、最初から止めて表示します。',
-    dur: '速さは読める程度に(このデモは1周12秒)', ease: '等速(linear)',
-    h: 190,
-    html: `<div class="ticker" role="region" aria-label="お知らせ">
-  <div class="track" id="track">
-    <span>12/5 2:00〜4:00 にメンテナンスを行います</span>
-    <span>新しい講座「配色の基本」を公開しました</span>
-    <span>年末年始の営業日のお知らせ</span>
+    when: '自動で始まり5秒より長く動くものは、止める手段が必要です(WCAG 2.2.2)。動きを減らす設定の人には、最初から止めて一覧で表示します。',
+    dur: '速さは読める程度に(このデモは1周20秒)', ease: '等速(linear)',
+    h: 200,
+    html: `<div class="demo">
+  <div class="ticker" role="region" aria-label="お知らせ">
+    <div class="track">
+      <ul class="items">
+        <li>12/5 2:00〜4:00 にメンテナンスを行います</li>
+        <li>新しい講座「配色の基本」を公開しました</li>
+        <li>年末年始の営業日のお知らせ</li>
+      </ul>
+      <!-- 途切れずに流すための複製(読み上げでは読まない) -->
+      <ul class="items" aria-hidden="true">
+        <li>12/5 2:00〜4:00 にメンテナンスを行います</li>
+        <li>新しい講座「配色の基本」を公開しました</li>
+        <li>年末年始の営業日のお知らせ</li>
+      </ul>
+    </div>
   </div>
-</div>
-<button type="button" class="pause" id="pause" aria-pressed="false">一時停止</button>`,
-    css: `body { gap: 12px; align-content: center; }
-.ticker { width: 320px; overflow: hidden; border-radius: 10px; background: #171a33; color: #fff; }
-.track { display: flex; gap: 48px; width: max-content; padding: 10px 0; animation: run 12s linear infinite; }
-.track span { white-space: nowrap; font-size: 14px; }
+  <button type="button" class="pause" id="pause" aria-pressed="false">一時停止</button>
+</div>`,
+    css: `.demo { width: min(100%, 360px); display: grid; gap: 12px; justify-items: center; }
+.ticker { width: 100%; overflow: hidden; border-radius: 10px; background: #171a33; color: #fff; }
+/* 同じ内容を2つ並べ、ちょうど半分(1つ分)動いたら最初に戻す → 継ぎ目なく流れる */
+.track { display: flex; width: max-content; animation: run 20s linear infinite; }
+.items { display: flex; gap: 48px; margin: 0; padding: 10px 24px; list-style: none; }
+.items li { white-space: nowrap; font-size: 14px; }
 .ticker.is-paused .track { animation-play-state: paused; }
-@keyframes run { from { transform: translateX(320px); } to { transform: translateX(-100%); } }
-.pause { justify-self: center; min-height: 40px; padding: 0 16px; border: 2px solid #171a33; border-radius: 10px; background: #fff; font: inherit; font-weight: 700; cursor: pointer; }
+@keyframes run { to { transform: translateX(-50%); } }
+.pause { min-height: 40px; padding: 0 16px; border: 2px solid #171a33; border-radius: 10px; background: #fff; font: inherit; font-weight: 700; cursor: pointer; }
+.pause:focus-visible { outline: 3px solid #2e5bff; outline-offset: 2px; }
 @media (prefers-reduced-motion: reduce) {
-  .track { animation: none; flex-direction: column; gap: 4px; padding: 10px 14px; width: auto; }
-  .track span { white-space: normal; }
+  .track { animation: none; width: auto; }
+  .items { flex-direction: column; gap: 4px; padding: 10px 14px; }
+  .items[aria-hidden="true"] { display: none; }
+  .items li { white-space: normal; }
+  .pause { display: none; }
 }`,
     js: `const ticker = document.querySelector('.ticker');
 const pause = document.getElementById('pause');
